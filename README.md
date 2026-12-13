@@ -10,7 +10,30 @@ It runs **entirely free**: local ONNX models for embeddings and reranking, and a
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-<!-- RESULTS -->
+![DocuMind answering a question with a verified citation and the ranked sources it was drawn from](docs/screenshot.png)
+
+## Results
+
+### Retrieval: measured, not assumed
+
+All pipelines run on [BEIR SciFact](https://github.com/beir-cellar/beir) (5,183 scientific abstracts, 300 expert-written claims with human relevance labels) through the **same production code** the app uses.
+
+<!-- RETRIEVAL_TABLE -->
+
+**What the numbers show**
+
+- **Hybrid + jina reranker is the best pipeline: nDCG@10 0.750**, +8.4% over BM25 and +3.6% over hybrid without reranking. It is the default.
+- **Reranking is not automatically better.** The popular MS MARCO MiniLM cross-encoders *reduce* quality on scientific claims, because they were trained on web-search queries. The reranker was chosen by measurement, not by reputation.
+- **Hybrid search gives the highest recall before reranking** (Recall@10 0.851), and recall caps what a reranker can recover.
+- **BGE's recommended query instruction slightly hurts here** (0.718 vs 0.724): SciFact queries are full-sentence claims, while the instruction targets short questions. It stays on by default because users type short questions; the ablation is kept in the table.
+
+### Answer quality
+
+30 SciFact claims were answered end to end ("Is this claim supported or contradicted by the research?") by `gpt-oss-120b` on Groq. Each answer was then checked by a **different** model (`gpt-oss-20b`) acting as judge.
+
+<!-- ANSWER_TABLE -->
+
+Every citation pointed to a real retrieved source, and no answer was judged unfaithful. When the context lacked the specific fact, the model said so instead of guessing. SciFact deliberately includes altered claims (e.g. changed numbers), which is why 40% of answers abstain. Per-question outputs with judge reasoning: [`eval/results/answers_scifact.json`](eval/results/answers_scifact.json).
 
 ---
 
@@ -80,6 +103,29 @@ docker compose up --build
 
 The first run downloads the embedding and reranker models (~150 MB, cached afterwards).
 
+### Example (real output)
+
+```
+$ documind ingest examples/
+examples: 3 docs, +15 chunks (0 already indexed)
+Index now holds 15 chunks from 3 documents.
+
+$ documind ask "What does error NS-409 mean, and how long do API tokens last?"
+Error NS‑409 indicates that an object with the requested key is locked by a retention policy [1].
+
+API tokens expire after 90 days [2].
+
+*[1] nimbus_api_guide.html › Nimbus Storage API Guide > Error Codes  (score 0.062)
+*[2] nimbus_api_guide.html › Nimbus Storage API Guide > Authentication  (score -1.120)
+ [3] nimbus_api_guide.html › Nimbus Storage API Guide > Rate Limits  (score -1.985)
+ [4] nimbus_employee_handbook.md › Nimbus Labs Employee Handbook > Time Off > Sick Leave  (score -2.179)
+ [5] nimbus_api_guide.html › Nimbus Storage API Guide > Uploading Objects > Multipart Upload  (score -2.629)
+
+openai/gpt-oss-120b · 3207 ms
+```
+
+`*` marks the sources the answer actually cites. The example documents describe a fictional company.
+
 ## API
 
 | Method | Path | Description |
@@ -98,14 +144,23 @@ The first run downloads the embedding and reranker models (~150 MB, cached after
 Both evaluations are reproducible with one command each:
 
 ```bash
-documind bench retrieval --dataset scifact   # no API key needed, ~15 min on a laptop CPU
-documind bench answers --dataset scifact --n 30   # 60 LLM calls, fits the Groq free tier
+documind bench retrieval --dataset scifact                 # no API key needed
+documind bench retrieval --reranker jinaai/jina-reranker-v1-turbo-en   # just one reranker
+documind bench answers --dataset scifact --n 30            # 60 LLM calls, fits the Groq free tier
 ```
 
 - **Retrieval benchmark** runs the production retriever (same chunker, indexes, fusion and reranker) on [BEIR SciFact](https://github.com/beir-cellar/beir): 5,183 scientific abstracts and 300 expert-written claims with human relevance labels. Chunk hits are collapsed to document rankings and scored with nDCG@10, Recall@k and MRR@10.
 - **Answer evaluation** asks the full pipeline whether each claim is supported, then measures citation validity, citation precision against the human labels, and faithfulness judged by a *different* LLM (to reduce self-preference bias).
 
-Raw per-query outputs are in [`eval/results/`](eval/results).
+On a 4-core CPU without a GPU, embedding the 7,198 SciFact chunks takes about 14 minutes (cached afterwards), and each reranker adds 7–45 minutes for 300 queries. Raw per-query outputs are in [`eval/results/`](eval/results).
+
+## Limitations and next steps
+
+- **Reranking cost on CPU.** jina-turbo adds ~1.7 s per query when scoring 30 candidates. Fewer candidates, a GPU or ONNX quantisation would trade some of the +3.6% for speed; the trade-off is one setting (`DOCUMIND_CANDIDATES`).
+- **Conservative abstention.** The model declines when the context doesn't state a fact outright, even when the sources indirectly contradict a claim. A dedicated claim-verification prompt could recover some of these.
+- **Evaluation scale.** The answer eval uses 30 questions and an LLM judge as a proxy for human review; retrieval metrics use all 300 labelled queries.
+- **BM25 lives in memory** and is rebuilt at startup in under a second for tens of thousands of chunks. For millions, move it to Qdrant sparse vectors.
+- **Next:** query rewriting (the `search_query` hook already separates the search query from the question), semantic answer caching, and a per-domain reranker choice.
 
 ## Project layout
 
@@ -120,7 +175,7 @@ src/documind/
 ├── api.py         FastAPI + SSE
 └── cli.py         Typer CLI
 app/streamlit_app.py   chat UI with source inspector
-tests/                 55 tests: offline fakes for CI, plus real-model integration tests
+tests/                 62 tests: offline fakes for CI, plus real-model integration tests
 ```
 
 ## Configuration
@@ -140,7 +195,7 @@ All settings are environment variables (or `.env`) with the `DOCUMIND_` prefix. 
 ## Testing
 
 ```bash
-make test       # 55 offline tests in ~1 s (fake embedder / reranker / LLM)
+make test       # 59 offline tests in ~1 s (fake embedder / reranker / LLM)
 make test-all   # + integration tests with the real ONNX models
 make lint
 ```
