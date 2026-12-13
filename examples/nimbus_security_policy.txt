@@ -1,0 +1,11 @@
+Nimbus Labs Information Security Policy (fictional demo document)
+
+Passwords must be at least 14 characters long and must be stored in the company password manager. Password reuse across services is not allowed.
+
+Multi-factor authentication is mandatory for email, source control and the cloud console. Hardware security keys are provided to all engineers; SMS codes are not accepted as a second factor.
+
+Production database access requires a ticket approved by the on-call lead and expires automatically after 8 hours. All production access is logged and reviewed weekly by the security team.
+
+Security incidents, including phishing emails, must be reported within 1 hour to security@nimbus.example or the #security-incidents channel.
+
+Customer data must never be copied to personal devices. Laptops use full-disk encryption and lock automatically after 5 minutes of inactivity.

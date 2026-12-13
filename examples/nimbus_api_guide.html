@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><title>Nimbus Storage API Guide</title></head>
+<body>
+<nav>Home | Docs | Pricing</nav>
+<h1>Nimbus Storage API Guide</h1>
+<p>The Nimbus Storage API lets you store and retrieve objects over HTTPS. Nimbus is a fictional product used to demo DocuMind.</p>
+<h2>Authentication</h2>
+<p>Every request must include an <code>Authorization: Bearer &lt;token&gt;</code> header. Tokens are created in the dashboard under Settings &rarr; API Tokens and expire after 90 days.</p>
+<p>Tokens are scoped: <code>read</code> tokens can only list and download objects, while <code>write</code> tokens can also upload and delete.</p>
+<h2>Rate Limits</h2>
+<p>The free plan allows 60 requests per minute. The Pro plan allows 1,200 requests per minute. When you exceed the limit, the API returns HTTP 429 with a <code>Retry-After</code> header in seconds.</p>
+<h2>Uploading Objects</h2>
+<p>Send a <code>PUT /v2/buckets/{bucket}/objects/{key}</code> request with the file as the body. The maximum size for a single upload is 5 GB; larger files must use multipart upload.</p>
+<h3>Multipart Upload</h3>
+<p>Start with <code>POST /v2/buckets/{bucket}/uploads</code>, upload parts of 8 MB to 512 MB each, then complete the upload. Incomplete multipart uploads are deleted automatically after 7 days.</p>
+<h2>Error Codes</h2>
+<ul>
+<li><b>NS-401</b>: the token is missing, invalid or expired.</li>
+<li><b>NS-403</b>: the token does not have the required scope.</li>
+<li><b>NS-409</b>: an object with this key is locked by a retention policy.</li>
+<li><b>NS-507</b>: the bucket has reached its storage quota.</li>
+</ul>
+<footer>&copy; Nimbus Labs (fictional)</footer>
+</body></html>
