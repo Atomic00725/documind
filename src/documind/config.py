@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     # retrieval
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     query_prefix: str = "Represent this sentence for searching relevant passages: "
-    reranker_model: str = "Xenova/ms-marco-MiniLM-L-12-v2"
+    reranker_model: str = "jinaai/jina-reranker-v1-turbo-en"  # best on SciFact: eval/results
     retrieval_mode: RetrievalMode = "hybrid_rerank"
     top_k: int = 5
     candidates: int = 30  # how many fused candidates the reranker sees
