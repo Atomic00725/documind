@@ -130,6 +130,10 @@ def run(
     return result
 
 
+def _ms(x: float) -> str:
+    return f"{x:.1f} ms" if x < 10 else f"{x:,.0f} ms"
+
+
 def to_markdown(result: dict) -> str:
     rows = result["rows"]
     base = next(r for r in rows if r["mode"] == "bm25")["ndcg_at_10"]
@@ -148,7 +152,7 @@ def to_markdown(result: dict) -> str:
         delta = (r["ndcg_at_10"] - base) / base * 100
         lines.append(
             f"| {r['name']} | {nd} | {delta:+.1f}% | {r['recall_at_5']:.3f} | "
-            f"{r['recall_at_10']:.3f} | {r['mrr_at_10']:.3f} | {r['latency_p50_ms']:.0f} ms |"
+            f"{r['recall_at_10']:.3f} | {r['mrr_at_10']:.3f} | {_ms(r['latency_p50_ms'])} |"
         )
     lines += [
         "",
