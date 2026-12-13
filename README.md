@@ -152,7 +152,7 @@ openai/gpt-oss-120b · 3207 ms
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/documents` | Upload one or more files (multipart) |
+| `POST` | `/documents` | Upload one or more files (multipart field `files`) |
 | `POST` | `/query` | `{"question", "top_k"?, "mode"?}` → answer, citations, sources, latency |
 | `POST` | `/query/stream` | Same, as Server-Sent Events: `sources` → `token`… → `done` |
 | `POST` | `/search` | Retrieval only, with each hit's dense/BM25/fused rank and rerank score |
@@ -160,6 +160,14 @@ openai/gpt-oss-120b · 3207 ms
 | `DELETE` | `/documents` | Clear the index |
 
 `mode` is one of `bm25`, `dense`, `hybrid`, `hybrid_rerank` (default).
+
+```bash
+curl -F "files=@handbook.pdf" localhost:8000/documents
+curl -X POST localhost:8000/query -H 'content-type: application/json' \
+  -d '{"question": "How many weeks of parental leave do employees get?"}'
+```
+
+The answer text is in the `answer` field of the response.
 
 ## Evaluation
 
