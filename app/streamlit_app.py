@@ -49,7 +49,8 @@ def render_sources(answer: dict) -> None:
             if s.get("rerank_score") is not None:
                 badges.append(f"rerank {s['rerank_score']:.2f}")
             tag = "🟢 cited" if i in cited else "⚪ not cited"
-            st.markdown(f"**[{i}] {s['location']}** · {tag} · `{' · '.join(badges)}`")
+            st.markdown(f"**[{i}] {s['location']}** · {tag}")
+            st.caption("  ·  ".join(badges))
             st.text(s["chunk"]["text"][:1200])
         lat = answer.get("latency_ms", {})
         if lat:
