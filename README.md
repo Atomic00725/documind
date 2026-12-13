@@ -18,12 +18,23 @@ It runs **entirely free**: local ONNX models for embeddings and reranking, and a
 
 All pipelines run on [BEIR SciFact](https://github.com/beir-cellar/beir) (5,183 scientific abstracts, 300 expert-written claims with human relevance labels) through the **same production code** the app uses.
 
-<!-- RETRIEVAL_TABLE -->
+| Pipeline | nDCG@10 | Δ vs BM25 | Recall@5 | Recall@10 | MRR@10 | p50 latency |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.692 | +0.0% | 0.745 | 0.815 | 0.659 | 0.3 ms |
+| Dense, no query instruction | 0.724 | +4.5% | 0.769 | 0.844 | 0.690 | 40 ms |
+| Dense (bge-small-en-v1.5) | 0.718 | +3.6% | 0.766 | 0.833 | 0.690 | 48 ms |
+| Hybrid (BM25 + dense, RRF) | 0.724 | +4.6% | 0.781 | 0.851 | 0.691 | 49 ms |
+| Hybrid + rerank (ms-marco-MiniLM-L-6-v2) | 0.706 | +1.9% | 0.757 | 0.829 | 0.675 | 1,452 ms |
+| Hybrid + rerank (ms-marco-MiniLM-L-12-v2) | 0.719 | +3.9% | 0.760 | 0.843 | 0.688 | 2,540 ms |
+| Hybrid + rerank (jina-reranker-v1-turbo-en) | **0.750** | +8.4% | 0.805 | 0.862 | 0.724 | 1,721 ms |
+| Hybrid + rerank (bge-reranker-base) | 0.726 | +4.8% | 0.798 | 0.853 | 0.691 | 7,631 ms |
+
+Embeddings: `BAAI/bge-small-en-v1.5`; rerankers score the top 30 fused chunks. Latency is per query, end to end (query embedding + search + rerank) on x86_64, 4 CPU cores, no GPU. Run date 2026-12-13. The bge-reranker-base row ran while other jobs shared the CPU, so its latency is somewhat inflated.
 
 **What the numbers show**
 
 - **Hybrid + jina reranker is the best pipeline: nDCG@10 0.750**, +8.4% over BM25 and +3.6% over hybrid without reranking. It is the default.
-- **Reranking is not automatically better.** The popular MS MARCO MiniLM cross-encoders *reduce* quality on scientific claims, because they were trained on web-search queries. The reranker was chosen by measurement, not by reputation.
+- **Reranking is not automatically better.** The popular MS MARCO MiniLM cross-encoders *reduce* quality on scientific claims, because they were trained on web-search queries, and the ~7× larger `bge-reranker-base` (278M vs 38M parameters) only ties plain hybrid while being 4× slower than jina. The reranker was chosen by measurement, not by reputation.
 - **Hybrid search gives the highest recall before reranking** (Recall@10 0.851), and recall caps what a reranker can recover.
 - **BGE's recommended query instruction slightly hurts here** (0.718 vs 0.724): SciFact queries are full-sentence claims, while the instruction targets short questions. It stays on by default because users type short questions; the ablation is kept in the table.
 
@@ -31,7 +42,18 @@ All pipelines run on [BEIR SciFact](https://github.com/beir-cellar/beir) (5,183 
 
 30 SciFact claims were answered end to end ("Is this claim supported or contradicted by the research?") by `gpt-oss-120b` on Groq. Each answer was then checked by a **different** model (`gpt-oss-20b`) acting as judge.
 
-<!-- ANSWER_TABLE -->
+| Metric | Value |
+|---|---:|
+| Context recall (relevant doc in top-5 sources) | 83.3% |
+| Answers with citations (or correct abstention) | 100.0% |
+| Citation validity (no hallucinated source numbers) | 100.0% |
+| Citation precision vs. human labels (lower bound) | 73.0% |
+| Faithful, judged by LLM | 96.7% |
+| Partially faithful | 3.3% |
+| Unfaithful | 0.0% |
+| Abstained ("the documents don't contain enough information") | 40.0% |
+
+Generator `groq/openai/gpt-oss-120b`, judge `openai/gpt-oss-20b` (a different model, to reduce self-preference bias), retrieval hybrid_rerank, top 5 sources with `jinaai/jina-reranker-v1-turbo-en`. Run date 2026-12-13.
 
 Every citation pointed to a real retrieved source, and no answer was judged unfaithful. When the context lacked the specific fact, the model said so instead of guessing. SciFact deliberately includes altered claims (e.g. changed numbers), which is why 40% of answers abstain. Per-question outputs with judge reasoning: [`eval/results/answers_scifact.json`](eval/results/answers_scifact.json).
 
@@ -189,7 +211,7 @@ All settings are environment variables (or `.env`) with the `DOCUMIND_` prefix. 
 | `DOCUMIND_RETRIEVAL_MODE` | `hybrid_rerank` | `bm25`, `dense`, `hybrid`, `hybrid_rerank` |
 | `DOCUMIND_TOP_K` | `5` | Sources passed to the LLM |
 | `DOCUMIND_CANDIDATES` | `30` | Fused candidates the reranker scores |
-| `DOCUMIND_RERANKER_MODEL` | see config | Any fastembed cross-encoder |
+| `DOCUMIND_RERANKER_MODEL` | `jinaai/jina-reranker-v1-turbo-en` | Any fastembed cross-encoder |
 | `DOCUMIND_QDRANT_URL` | unset | Use a Qdrant server instead of embedded storage |
 
 ## Testing

@@ -1,0 +1,101 @@
+{
+  "dataset": "scifact",
+  "date": "2026-12-13",
+  "num_docs": 5183,
+  "num_queries": 300,
+  "num_chunks": 7198,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "candidates_reranked": 30,
+  "chunk_size_words": 220,
+  "hardware": "x86_64, 4 CPU cores, no GPU",
+  "rows": [
+    {
+      "name": "BM25",
+      "mode": "bm25",
+      "reranker": null,
+      "ndcg_at_10": 0.692473823325416,
+      "recall_at_5": 0.7447222222222222,
+      "recall_at_10": 0.8146666666666667,
+      "mrr_at_10": 0.6594378306878307,
+      "latency_p50_ms": 0.269431000106124,
+      "latency_p95_ms": 0.5750390000685002
+    },
+    {
+      "name": "Dense, no query instruction",
+      "mode": "dense",
+      "reranker": null,
+      "ndcg_at_10": 0.7236316182358139,
+      "recall_at_5": 0.7686111111111111,
+      "recall_at_10": 0.8435555555555555,
+      "mrr_at_10": 0.6899259259259259,
+      "latency_p50_ms": 39.98849900017376,
+      "latency_p95_ms": 64.05302799998935
+    },
+    {
+      "name": "Dense (bge-small-en-v1.5)",
+      "mode": "dense",
+      "reranker": null,
+      "ndcg_at_10": 0.7175961863907924,
+      "recall_at_5": 0.7665,
+      "recall_at_10": 0.8328888888888889,
+      "mrr_at_10": 0.6895039682539682,
+      "latency_p50_ms": 48.00287600005504,
+      "latency_p95_ms": 71.98294799991345
+    },
+    {
+      "name": "Hybrid (BM25 + dense, RRF)",
+      "mode": "hybrid",
+      "reranker": null,
+      "ndcg_at_10": 0.7244071916220085,
+      "recall_at_5": 0.7813888888888889,
+      "recall_at_10": 0.8509444444444444,
+      "mrr_at_10": 0.691063492063492,
+      "latency_p50_ms": 48.65610199999537,
+      "latency_p95_ms": 71.7786719999367
+    },
+    {
+      "name": "Hybrid + rerank (ms-marco-MiniLM-L-6-v2)",
+      "mode": "hybrid_rerank",
+      "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+      "ndcg_at_10": 0.705598503727478,
+      "recall_at_5": 0.7571111111111111,
+      "recall_at_10": 0.8287222222222222,
+      "mrr_at_10": 0.6748201058201058,
+      "latency_p50_ms": 1451.7278639998494,
+      "latency_p95_ms": 1782.1575180000764
+    },
+    {
+      "name": "Hybrid + rerank (ms-marco-MiniLM-L-12-v2)",
+      "mode": "hybrid_rerank",
+      "reranker": "Xenova/ms-marco-MiniLM-L-12-v2",
+      "ndcg_at_10": 0.7192794807625641,
+      "recall_at_5": 0.7600555555555556,
+      "recall_at_10": 0.8428888888888889,
+      "mrr_at_10": 0.68805291005291,
+      "latency_p50_ms": 2540.264193999974,
+      "latency_p95_ms": 2986.963967000065
+    },
+    {
+      "name": "Hybrid + rerank (jina-reranker-v1-turbo-en)",
+      "mode": "hybrid_rerank",
+      "reranker": "jinaai/jina-reranker-v1-turbo-en",
+      "ndcg_at_10": 0.7504268851918914,
+      "recall_at_5": 0.8052777777777778,
+      "recall_at_10": 0.8623333333333333,
+      "mrr_at_10": 0.7243492063492063,
+      "latency_p50_ms": 1720.5306150003707,
+      "latency_p95_ms": 2196.449637999649
+    },
+    {
+      "name": "Hybrid + rerank (bge-reranker-base)",
+      "mode": "hybrid_rerank",
+      "reranker": "BAAI/bge-reranker-base",
+      "ndcg_at_10": 0.7255318748549883,
+      "recall_at_5": 0.7977222222222222,
+      "recall_at_10": 0.8531111111111112,
+      "mrr_at_10": 0.6907632275132275,
+      "latency_p50_ms": 7631.1940259997755,
+      "latency_p95_ms": 10521.163966000131
+    }
+  ]
+}
