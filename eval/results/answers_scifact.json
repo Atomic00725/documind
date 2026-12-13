@@ -1,0 +1,532 @@
+{
+  "summary": {
+    "dataset": "scifact",
+    "date": "2026-12-13",
+    "generator": "groq/openai/gpt-oss-120b",
+    "judge": "openai/gpt-oss-20b",
+    "retrieval": "hybrid_rerank, top 5 sources",
+    "reranker": "jinaai/jina-reranker-v1-turbo-en",
+    "questions": 30,
+    "context_recall_pct": 83.3,
+    "citation_rate_pct": 100.0,
+    "citation_validity_pct": 100.0,
+    "citation_precision_pct": 73.0,
+    "faithful_pct": 96.7,
+    "partial_pct": 3.3,
+    "unfaithful_pct": 0.0,
+    "unparsed_pct": 0.0,
+    "abstain_pct": 40.0,
+    "latency_total_p50_ms_incl_rate_limits": 11952
+  },
+  "records": [
+    {
+      "query_id": "1",
+      "claim": "0-dimensional biomaterials show inductive properties.",
+      "answer": "The provided documents don't contain enough information to answer this. They discuss bone biomechanics, long‑term potentiation, bacterial stress regulation, epithelial‑mesenchymal transition, and microarray analysis, but none mention 0‑dimensional biomaterials or their inductive properties.",
+      "context_hit": false,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 6687.171479999961,
+      "latency_first_token_ms": 793.5570549998374,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the provided sources discuss 0‑dimensional biomaterials or their inductive properties, so it is faithful to the evidence."
+    },
+    {
+      "query_id": "3",
+      "claim": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+      "answer": "The provided documents don't contain enough information to answer this. They discuss synthetic associations of rare variants with GWAS signals, the debate between rare‑variant and common‑variant models, and high‑resolution recombination maps, but none mention the 1,000 Genomes Project or its role in mapping rare variants with larger penetrance effects.",
+      "context_hit": true,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 5192.532304999986,
+      "latency_first_token_ms": 697.6257490000535,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly notes that none of the provided sources mention the 1,000 Genomes Project or its role in mapping rare variants with larger penetrance effects, so it appropriately states that the claim is unsupported by the given documents."
+    },
+    {
+      "query_id": "5",
+      "claim": "1/2000 in UK have abnormal PrP positivity.",
+      "answer": "The study found 16 positives among 32,441 archived appendix samples, giving an overall prevalence of **493 per million people** ≈ 1 in 2,028, which is essentially the same magnitude as 1 in 2,000 [1].  \n\nThus, the claim that about 1 in 2,000 people in the UK have abnormal PrP positivity is supported by the research.",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 17486.92337500006,
+      "latency_first_token_ms": 13371.671429000344,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All factual statements in the answer are directly supported by the cited study, which reports 16 positives out of 32,441 samples and a prevalence of 493 per million (≈1 in 2,028)."
+    },
+    {
+      "query_id": "13",
+      "claim": "5% of perinatal mortality is due to low birth weight.",
+      "answer": "The provided documents don't contain enough information to answer this. They report overall perinatal mortality rates and some causes (e.g., complications of AFLP and HELLP syndrome) but give no data on the proportion of perinatal deaths attributable to low birth weight.",
+      "context_hit": false,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 12362.252507999983,
+      "latency_first_token_ms": 7211.558261999926,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the provided sources contain data on the proportion of perinatal deaths attributable to low birth weight."
+    },
+    {
+      "query_id": "36",
+      "claim": "A deficiency of vitamin B12 increases blood levels of homocysteine.",
+      "answer": "The provided documents don’t contain enough information to answer this.  \n\n- The studies on dietary folate (sources [1] and [4]) report that serum vitamin B12 levels remained unchanged while plasma homocysteine decreased with higher folate intake, but they do not examine the effect of low B12 on homocysteine.  \n- The randomized trial in chronic kidney disease patients (source [2]) used a capsule containing vitamin B12 among other B‑vitamins, but the results regarding homocysteine changes or the specific role of B12 deficiency are not reported.  \n- The Korean MTHFR study (source [3]) measured vitamin B12 levels but focuses on folate thresholds and genotype effects, not on B12 deficiency and homocysteine.  \n\nThus, none of the cited sources directly address whether a deficiency of vitamin B12 raises blood homocysteine levels.",
+      "context_hit": false,
+      "cited": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 11661.842466000053,
+      "latency_first_token_ms": 7042.230775000007,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the cited sources directly address whether a deficiency of vitamin B12 increases blood homocysteine levels."
+    },
+    {
+      "query_id": "42",
+      "claim": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+      "answer": "The claim is contradicted.  \nStudies of children homozygous for α⁺‑thalassaemia show that their increased erythrocyte count and microcytosis **reduce** the risk of severe malarial anaemia, because they lose less haemoglobin for a given fall in erythrocyte numbers[1][2]. Thus, a high (micro‑)erythrocyte count does **not** increase vulnerability to severe anaemia in these subjects; it appears to be protective.",
+      "context_hit": true,
+      "cited": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 2,
+      "abstained": false,
+      "latency_total_ms": 14505.938300000253,
+      "latency_first_token_ms": 9081.768459000159,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All statements in the answer are directly supported by the cited sources."
+    },
+    {
+      "query_id": "48",
+      "claim": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+      "answer": "The provided documents don't contain enough information to answer this. The sources discuss prevalence rates per million, case reports, and surveillance data, but none give an estimate of 1,000 asymptomatic carriers of vCJD in the UK.",
+      "context_hit": true,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 11006.580721000319,
+      "latency_first_token_ms": 6100.412310999673,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that the provided sources do not contain evidence supporting the claim of 1,000 asymptomatic vCJD carriers in the UK."
+    },
+    {
+      "query_id": "49",
+      "claim": "ADAR1 binds to Dicer to cleave pre-miRNA.",
+      "answer": "Supported. ADAR1 directly interacts with Dicer, forming a heterodimer that enhances Dicer’s maximum rate of pre‑miRNA cleavage, indicating that ADAR1 binds Dicer to facilitate pre‑miRNA processing[1].",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 5332.754835999822,
+      "latency_first_token_ms": 946.2649249999231,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly cites source [1], which states that ADAR1 directly interacts with Dicer and increases the Vmax of pre‑miRNA cleavage, fully supporting the claim."
+    },
+    {
+      "query_id": "50",
+      "claim": "AIRE is expressed in some skin tumors.",
+      "answer": "Supported. The study reports that the autoimmune regulator (AIRE) is inducibly expressed in human and mouse tumor keratinocytes, i.e., in skin tumors, and that this expression depends on keratin 17 [1].",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 18253.460653000275,
+      "latency_first_token_ms": 14128.065216000323,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The cited source explicitly states that AIRE is inducibly expressed in human and mouse tumor keratinocytes, confirming the claim."
+    },
+    {
+      "query_id": "51",
+      "claim": "ALDH1 expression is associated with better breast cancer outcomes.",
+      "answer": "The claim is contradicted. In a series of 577 breast carcinomas, immunohistochemical detection of ALDH1 was found to correlate with **poor prognosis**[1].",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 14174.05967700006,
+      "latency_first_token_ms": 10007.541198000126,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer accurately cites source [1] stating that ALDH1 expression correlates with poor prognosis, directly contradicting the claim of better outcomes."
+    },
+    {
+      "query_id": "53",
+      "claim": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+      "answer": "Supported. In a series of 577 breast carcinomas, immunohistochemical detection of ALDH1 expression was found to correlate with poor prognosis[1].",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 6281.008380000003,
+      "latency_first_token_ms": 1970.8016690001386,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly cites source [1], which states that ALDH1 expression detected by immunostaining correlated with poor prognosis in 577 breast carcinomas."
+    },
+    {
+      "query_id": "54",
+      "claim": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+      "answer": "The provided documents don’t contain enough information to answer this. They describe how AMPK activation can suppress inflammatory signaling pathways (e.g., JAK‑STAT) and macrophage proliferation, and discuss its roles in cardiovascular cells and cellular metabolism, but none of the sources address lung tissue, fibrosis, or inflammation‑related fibrosis in the lungs.",
+      "context_hit": false,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 19667.13362900009,
+      "latency_first_token_ms": 14825.322645000142,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the provided sources discuss lung tissue, fibrosis, or inflammation‑related fibrosis, so it accurately reflects the lack of evidence."
+    },
+    {
+      "query_id": "56",
+      "claim": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation causing GABA neuron degeneration.",
+      "answer": "The claim is **supported**. In iPSC‑derived human neurons that express APOE4, researchers observed higher levels of tau phosphorylation and degeneration of GABAergic neurons, and they also found that APOE4 increased Aβ (AlphaBeta) production in human—but not mouse—neurons[1].",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 6526.098476000243,
+      "latency_first_token_ms": 2106.1173060002147,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All claims in the answer are directly supported by source [1]."
+    },
+    {
+      "query_id": "57",
+      "claim": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation, delaying GABA neuron degeneration.",
+      "answer": "The claim is only partly supported.  \n\n* **Increased Aβ (AlphaBeta) production:** APOE4‑expressing human iPSC‑derived neurons produce more Aβ than APOE3 or APOE‑null neurons[1].  \n* **Increased tau phosphorylation:** These same APOE4 neurons show higher levels of tau phosphorylation[1].  \n* **Effect on GABAergic neurons:** Rather than delaying degeneration, APOE4 expression is associated with loss of GABAergic neurons (GABAergic neuron degeneration)[1].  \n\nThus, while the claim correctly notes that APOE4 raises Aβ production and tau phosphorylation, it is contradicted by the evidence that APOE4 **promotes** GABAergic neuron degeneration, not a delay of it.",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 13457.45382000041,
+      "latency_first_token_ms": 9140.563953999845,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All statements in the answer are directly supported by source [1]."
+    },
+    {
+      "query_id": "70",
+      "claim": "Activation of PPM1D suppresses p53 function.",
+      "answer": "The claim is **supported**.  \n\n- Mutations in PPM1D that truncate the protein increase its ability to suppress p53 activation and the DNA‑damage response checkpoint protein CHK2 in brainstem gliomas[1].  \n- Functional studies of PPM1D truncating variants show they lead to enhanced suppression of p53 after ionizing‑radiation exposure, indicating that the mutant alleles encode hyper‑active PPM1D isoforms that more strongly inhibit p53[2][3].",
+      "context_hit": true,
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 3,
+      "abstained": false,
+      "latency_total_ms": 10851.073803999952,
+      "latency_first_token_ms": 6093.263326999931,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All factual statements in the answer are directly supported by the cited sources."
+    },
+    {
+      "query_id": "72",
+      "claim": "Activator-inhibitor pairs are provided dorsally by Admpchordin.",
+      "answer": "The provided documents do not support the claim that “activator‑inhibitor pairs are provided dorsally by Admp‑chordin.”  \n\n- Source [1] describes ADMP as a BMP‑like activator whose dorsal signaling is blocked by the antagonist Chordin, and notes that ventral BMP signals and their extracellular antagonists (including Chordin) together regulate self‑regulation, but it does not present ADMP and Chordin as a dorsal activator‑inhibitor pair.  \n- Sources [2]–[4] discuss Chordin’s dorsal role and other BMP antagonists, but they do not link ADMP and Chordin as a combined dorsal pair.  \n\nThus, the claim is not substantiated by the cited research.",
+      "context_hit": true,
+      "cited": [
+        1,
+        2,
+        4
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 18146.565610999914,
+      "latency_first_token_ms": 14232.102094999846,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All statements in the answer accurately reflect the content of the cited sources."
+    },
+    {
+      "query_id": "75",
+      "claim": "Active H. pylori urease has a polymeric structure that compromises two subunits, UreA and UreB.",
+      "answer": "The provided documents don't contain enough information to answer this. The sources discuss an epitope vaccine targeting the UreA subunit [1], the structure of the H. pylori urea channel HpUreI [2][3], and the crystal structure of a plant urease [5], but none describe the overall polymeric architecture of H. pylori urease or state that it is composed of two subunits, UreA and UreB.",
+      "context_hit": true,
+      "cited": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 2,
+      "abstained": true,
+      "latency_total_ms": 12280.839358000321,
+      "latency_first_token_ms": 7572.832456000015,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the provided sources describe the polymeric architecture of H. pylori urease or its subunit composition."
+    },
+    {
+      "query_id": "94",
+      "claim": "Albendazole is used to treat lymphatic filariasis.",
+      "answer": "The provided documents don't contain enough information to answer this. They discuss neglected tropical diseases and lymphatic vessels, but none mention albendazole or its use in treating lymphatic filariasis.",
+      "context_hit": true,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 9267.952196999886,
+      "latency_first_token_ms": 5046.194664999803,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the provided sources mention albendazole or its use for lymphatic filariasis, so it is faithful to the evidence."
+    },
+    {
+      "query_id": "99",
+      "claim": "Alizarin forms hydrogen bonds with residues involved in PGAM1 substrate binding.",
+      "answer": "The provided documents don't contain enough information to answer this. They discuss PG A M1 regulation, RNA pseudoknots, GPCR residues, HIF‑1α/p53 interaction, and oxysterol binding, but none mention alizarin or its hydrogen‑bonding to PGAM1 substrate‑binding residues.",
+      "context_hit": true,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 30658.413682000173,
+      "latency_first_token_ms": 26620.069992000026,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that none of the provided sources mention alizarin or its hydrogen bonding to PGAM1 substrate‑binding residues."
+    },
+    {
+      "query_id": "100",
+      "claim": "All hematopoietic stem cells segregate their chromosomes randomly.",
+      "answer": "Supported. Both studies report that all hematopoietic stem cells segregate their chromosomes randomly, as shown by sequential thymidine analog labeling and culture analyses[1][2].",
+      "context_hit": true,
+      "cited": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 2,
+      "abstained": false,
+      "latency_total_ms": 11732.895264000035,
+      "latency_first_token_ms": 8058.017630999984,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "Both cited sources explicitly state that all HSCs segregate their chromosomes randomly, matching the claim."
+    },
+    {
+      "query_id": "113",
+      "claim": "Angiotensin converting enzyme inhibitors are associated with increased risk for functional renal insufficiency.",
+      "answer": "Supported. ACE inhibitor therapy can be associated with a syndrome of “functional renal insufficiency” (acute renal failure) that often appears shortly after starting the drug, especially when renal perfusion pressure cannot be maintained[1].",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 12170.707640999808,
+      "latency_first_token_ms": 7477.063755000017,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly cites source [1], which states that ACE inhibitor therapy can be associated with functional renal insufficiency (acute renal failure)."
+    },
+    {
+      "query_id": "115",
+      "claim": "Anthrax spores can be disposed of easily after they are dispersed.",
+      "answer": "The provided documents don't contain enough information to answer this. They describe how anthrax spores can become reaerosolized in office environments [1], but they do not discuss methods of disposal or how easy it is to dispose of dispersed spores.",
+      "context_hit": true,
+      "cited": [
+        1
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": true,
+      "latency_total_ms": 8323.657635000018,
+      "latency_first_token_ms": 4373.805347000143,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that the provided sources do not discuss disposal methods, so it is faithful to the evidence."
+    },
+    {
+      "query_id": "118",
+      "claim": "Antibiotic induced alterations in the gut microbiome reduce resistance against Clostridium difficile",
+      "answer": "Supported. Antibiotic treatment markedly disrupts the gut microbial community, diminishing colonization resistance and making the host more susceptible to Clostridium difficile infection[1]. The loss of specific bacteria, such as Clostridium scindens, after antibiotic exposure further reduces bile‑acid–mediated resistance to C. difficile[2].",
+      "context_hit": true,
+      "cited": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 10694.583316999797,
+      "latency_first_token_ms": 6879.46137400013,
+      "verdict": "partial",
+      "unsupported_claims": [],
+      "reason": "{\"verdict\":\"partial\",\"unsupported_claims\":[\"The loss of specific bacteria, such as Clostridium scindens, after antibiotic exposure further reduces bile‑acid–mediated resistance to C. difficile.\"],\"reason\":\"The first part of the answer is supported by source [1], but the claim that antibiotic exposur",
+      "judge_raw": "{\"verdict\":\"partial\",\"unsupported_claims\":[\"The loss of specific bacteria, such as Clostridium scindens, after antibiotic exposure further reduces bile‑acid–mediated resistance to C. difficile.\"],\"reason\":\"The first part of the answer is supported by source [1], but the claim that antibiotic exposur"
+    },
+    {
+      "query_id": "124",
+      "claim": "Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.",
+      "answer": "Supported. Antiretroviral therapy is strongly associated with a reduction in tuberculosis incidence in all baseline CD4‑count categories examined ( <200 cells/µL, 200‑350 cells/µL, >350 cells/µL, and any CD4 count)[1]. The systematic review that grouped studies by these CD4 strata likewise concluded that ART markedly lowers HIV‑associated tuberculosis across the spectrum of CD4 counts[4].",
+      "context_hit": true,
+      "cited": [
+        1,
+        4
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 2,
+      "abstained": false,
+      "latency_total_ms": 8175.673569000082,
+      "latency_first_token_ms": 3313.467044999925,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All factual statements in the answer are directly supported by the cited sources."
+    },
+    {
+      "query_id": "127",
+      "claim": "Arginine 90 in p150n is important for interaction with EB1.",
+      "answer": "The provided documents don't contain enough information to answer this. They discuss EB1, p150^Glued, and CLIP‑170 interactions, and arginine metabolism in tumors, but none mention an Arg‑90 residue in p150^n or its role in binding EB1.",
+      "context_hit": true,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 16451.06662699982,
+      "latency_first_token_ms": 10959.522275000381,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "Answer correctly notes absence of evidence."
+    },
+    {
+      "query_id": "128",
+      "claim": "Arterioles have a larger lumen diameter than venules.",
+      "answer": "The provided documents don't contain enough information to answer this. They give the diameter of cerebral arterioles (≈94 µm) but do not report the lumen diameter of venules, so a comparison cannot be made.",
+      "context_hit": true,
+      "cited": [],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": true,
+      "latency_total_ms": 5309.47493199983,
+      "latency_first_token_ms": 716.2704829997892,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly states that the provided sources only give arteriolar diameters and do not provide venular diameters, so a comparison cannot be made."
+    },
+    {
+      "query_id": "129",
+      "claim": "Articles published in open access format are less likely to be cited than traditional journals.",
+      "answer": "The claim is contradicted. The research shows that open‑access (OA) articles are cited more often and more quickly than non‑OA (traditional) articles. In the PNAS natural experiment, OA articles were twice as likely to be cited 4–10 months after publication and almost three times as likely 10–16 months after publication, indicating a clear citation advantage for OA papers[2]. Additionally, the study notes that self‑archived non‑OA articles are cited less often than OA articles from the same journal[2], and the overall analysis provides robust evidence that OA articles are “more immediately recognized and cited” than subscription‑based articles[3].",
+      "context_hit": true,
+      "cited": [
+        2,
+        3
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 2,
+      "abstained": false,
+      "latency_total_ms": 16879.90836200015,
+      "latency_first_token_ms": 13440.14796800002,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All factual statements in the answer are directly supported by the cited sources."
+    },
+    {
+      "query_id": "130",
+      "claim": "Articles published in open access format are more likely to be cited than traditional journals.",
+      "answer": "The claim is **supported**.  \n\n- The natural experiment in PNAS showed that, in the 4‑to‑16‑month period after publication, open‑access (OA) articles had a clear citation advantage: they were twice as likely to be cited 4‑10 months after publication and almost three times as likely 10‑16 months after publication compared with non‑OA articles [4].  \n- The study also notes that OA articles are recognized and cited more immediately than non‑OA articles [1].  \n\nThus, the research indicates that articles published in an open‑access format are more likely to be cited than those behind a subscription barrier.",
+      "context_hit": true,
+      "cited": [
+        1,
+        4
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 2,
+      "abstained": false,
+      "latency_total_ms": 13950.380250999842,
+      "latency_first_token_ms": 10535.275295999782,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "All claims in the answer are directly supported by the cited sources."
+    },
+    {
+      "query_id": "132",
+      "claim": "Aspirin inhibits the production of PGE2.",
+      "answer": "The claim is supported. Source 5 states that aspirin therapy “inhibits prostaglandin biosynthesis” through acetylation of COX‑2, which would include inhibition of PGE₂ production[5].",
+      "context_hit": false,
+      "cited": [
+        5
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 0,
+      "abstained": false,
+      "latency_total_ms": 8083.939855000153,
+      "latency_first_token_ms": 3693.904300000213,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer correctly cites source 5, which states that aspirin therapy inhibits prostaglandin biosynthesis, thereby supporting the claim that aspirin inhibits PGE₂ production."
+    },
+    {
+      "query_id": "133",
+      "claim": "Assembly of invadopodia is triggered by focal generation of phosphatidylinositol-3,4-biphosphate and the activation of the nonreceptor tyrosine kinase Src.",
+      "answer": "The claim is **supported**. In Src‑transformed NIH3T3 cells, Src activation leads to focal accumulation of phosphatidylinositol‑3,4‑bisphosphate (PtdIns(3,4)P₂), which in turn triggers podosome (invadopodia) formation at focal adhesions[4].",
+      "context_hit": true,
+      "cited": [
+        4
+      ],
+      "invalid_citations": [],
+      "cited_relevant": 1,
+      "abstained": false,
+      "latency_total_ms": 12672.519670999918,
+      "latency_first_token_ms": 7325.422665000133,
+      "verdict": "faithful",
+      "unsupported_claims": [],
+      "reason": "The answer accurately reflects the information in source [4], which states that Src activation leads to focal accumulation of PtdIns(3,4)P₂ and triggers podosome (invadopodia) formation at focal adhesions."
+    }
+  ]
+}
