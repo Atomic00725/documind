@@ -95,3 +95,11 @@ def test_two_processes_share_one_store(settings, fake_llm):
     writer.reset()
     assert reader_store.refresh() is None and len(reader_store) == 0  # full reload after clear
     writer.close()
+
+
+def test_search_query_decouples_retrieval_from_the_question(loaded_engine, fake_llm):
+    answer = loaded_engine.ask(
+        "Summarise what this error means for me.", k=1, mode="bm25", search_query="NS-507 quota"
+    )
+    assert answer.sources[0].chunk.source == "nimbus_api_guide.html"
+    assert "Question: Summarise what this error means" in fake_llm.calls[-1][-1]["content"]

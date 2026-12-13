@@ -113,16 +113,27 @@ class DocuMind:
         return self._llm
 
     def stream(
-        self, question: str, k: int | None = None, mode: RetrievalMode | None = None
+        self,
+        question: str,
+        k: int | None = None,
+        mode: RetrievalMode | None = None,
+        search_query: str | None = None,
     ) -> Iterator[StreamEvent]:
-        """Yield ``sources`` once, then ``token`` deltas, then ``done`` with the Answer."""
+        """Yield ``sources`` once, then ``token`` deltas, then ``done`` with the Answer.
+
+        ``search_query`` (optional) is what gets retrieved with, while ``question`` is what
+        the LLM answers, e.g. to search with the bare claim but ask "is this claim true?",
+        or to plug in query rewriting.
+        """
         question = question.strip()
         if not question:
             raise ValueError("question must not be empty")
         self._sync()
         t0 = time.perf_counter()
         res = self.retriever.retrieve(
-            question, k or self.settings.top_k, mode or self.settings.retrieval_mode
+            (search_query or question).strip(),
+            k or self.settings.top_k,
+            mode or self.settings.retrieval_mode,
         )
         latency = {f"retrieve_{name}": ms for name, ms in res.timings_ms.items()}
         latency["retrieve_total"] = (time.perf_counter() - t0) * 1000
@@ -154,9 +165,15 @@ class DocuMind:
             Answer(question, text, hits, report.cited, report.invalid, self.llm.model, latency),
         )
 
-    def ask(self, question: str, k: int | None = None, mode: RetrievalMode | None = None) -> Answer:
+    def ask(
+        self,
+        question: str,
+        k: int | None = None,
+        mode: RetrievalMode | None = None,
+        search_query: str | None = None,
+    ) -> Answer:
         answer: Answer | None = None
-        for event in self.stream(question, k, mode):
+        for event in self.stream(question, k, mode, search_query):
             if event.kind == "done":
                 answer = event.data
         assert answer is not None

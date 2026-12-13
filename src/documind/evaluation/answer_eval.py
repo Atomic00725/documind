@@ -100,7 +100,8 @@ def run(
         question = (
             f"Is the following claim supported or contradicted by the research? Claim: {claim}"
         )
-        ans = _with_retry(dm.ask, question, 5, "hybrid_rerank", log=log)
+        # retrieve with the bare claim; the wrapper words would only add noise to search
+        ans = _with_retry(dm.ask, question, 5, "hybrid_rerank", claim, log=log)
         relevant = {d for d, r in ds.qrels[qid].items() if r > 0}
         src_docs = [h.chunk.doc_id for h in ans.sources]
         cited_docs = [src_docs[c - 1] for c in ans.cited]
